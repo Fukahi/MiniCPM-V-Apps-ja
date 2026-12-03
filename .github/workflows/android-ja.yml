@@ -13,8 +13,9 @@
 #   ANDROID_KEYSTORE_PASSWORD keystore password
 #   ANDROID_KEY_ALIAS         key alias
 #   ANDROID_KEY_PASSWORD      key password
-# Without them, non-release builds are signed with a one-off key (fine for
-# testing, but each such APK only installs fresh), and release builds fail.
+# Pull requests never see these secrets: their code is built and signed with
+# a one-off test key. Without the secrets, other builds are test-signed too
+# (each such APK only installs fresh), and release builds fail.
 name: Android APK (Japanese)
 
 on:
@@ -37,12 +38,14 @@ on:
         type: boolean
         default: false
 
+# Read-only by default; only the release job below may write.
 permissions:
-  contents: write  # creating releases on tag builds
+  contents: read
 
 concurrency:
   group: android-ja-${{ github.ref }}
-  cancel-in-progress: true
+  # Only superseded PR builds are cancelled, never a main or release build.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
   BUILD_TOOLS: '36.1.0'
@@ -56,7 +59,11 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     env:
-      IS_RELEASE: ${{ startsWith(github.ref, 'refs/tags/') || inputs.release }}
+      IS_RELEASE: ${{ github.event_name != 'pull_request' && (startsWith(github.ref, 'refs/tags/') || inputs.release) }}
+    outputs:
+      is_release: ${{ github.event_name != 'pull_request' && (startsWith(github.ref, 'refs/tags/') || inputs.release) }}
+      apk_name: ${{ steps.name.outputs.apk_name }}
+      app_version: ${{ steps.name.outputs.app_version }}
     defaults:
       run:
         working-directory: MiniCPM-V-demo-Android
@@ -65,6 +72,7 @@ jobs:
         with:
           submodules: recursive
           fetch-depth: 1
+          persist-credentials: false
 
       - uses: actions/setup-java@v4
         with:
@@ -87,10 +95,11 @@ jobs:
 
       - name: Prepare signing key
         env:
-          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
-          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
-          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
-          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          # Empty for pull requests, so code from a PR never runs with the key.
+          KEYSTORE_BASE64: ${{ github.event_name != 'pull_request' && secrets.ANDROID_KEYSTORE_BASE64 || '' }}
+          KEYSTORE_PASSWORD: ${{ github.event_name != 'pull_request' && secrets.ANDROID_KEYSTORE_PASSWORD || '' }}
+          KEY_ALIAS: ${{ github.event_name != 'pull_request' && secrets.ANDROID_KEY_ALIAS || '' }}
+          KEY_PASSWORD: ${{ github.event_name != 'pull_request' && secrets.ANDROID_KEY_PASSWORD || '' }}
         run: |
           if [ -n "$KEYSTORE_BASE64" ]; then
             echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.jks"
@@ -108,12 +117,18 @@ jobs:
             echo "::error::Release builds need the ANDROID_KEYSTORE_* secrets."
             exit 1
           else
-            echo "::warning::No signing secrets; the APK will be signed with a one-off test key."
+            echo "::warning::Signing with a one-off test key (pull request, or no signing secrets)."
             echo "SIGNED_WITH=test" >> "$GITHUB_ENV"
           fi
 
       - name: Build release APK
         run: ./gradlew --no-daemon --stacktrace :app:assembleRelease
+
+      - name: Remove signing key from the runner
+        if: always()
+        run: |
+          rm -f "$RUNNER_TEMP/release.jks"
+          git checkout -- gradle.properties
 
       - name: Sign with a one-off test key
         if: env.SIGNED_WITH == 'test'
@@ -127,40 +142,56 @@ jobs:
             --out app/build/outputs/apk/release/app-release.apk "$apk"
 
       - name: Name the APK
+        id: name
         run: |
+          apk=app/build/outputs/apk/release/app-release.apk
           meta=app/build/outputs/apk/release/output-metadata.json
           version=$(jq -r '.elements[0].versionName' "$meta")
           suffix=""
           [ "$SIGNED_WITH" = "test" ] && suffix="-test-signed"
           name="MiniCPM-V-ja-v${version}${suffix}.apk"
-          "$ANDROID_HOME/build-tools/$BUILD_TOOLS/apksigner" verify --print-certs \
-            app/build/outputs/apk/release/app-release.apk
+          # Show only the certificate fingerprint, not the full certificate.
+          "$ANDROID_HOME/build-tools/$BUILD_TOOLS/apksigner" verify --print-certs "$apk" \
+            | grep -E 'SHA-256 digest'
           mkdir -p "$GITHUB_WORKSPACE/dist"
-          cp app/build/outputs/apk/release/app-release.apk "$GITHUB_WORKSPACE/dist/$name"
-          (cd "$GITHUB_WORKSPACE/dist" && md5sum "$name" > "$name.md5")
-          echo "APK_NAME=$name" >> "$GITHUB_ENV"
-          echo "APP_VERSION=$version" >> "$GITHUB_ENV"
+          cp "$apk" "$GITHUB_WORKSPACE/dist/$name"
+          (cd "$GITHUB_WORKSPACE/dist" && sha256sum "$name" > "$name.sha256")
+          echo "apk_name=$name" >> "$GITHUB_OUTPUT"
+          echo "app_version=$version" >> "$GITHUB_OUTPUT"
 
       - uses: actions/upload-artifact@v4
         with:
-          name: ${{ env.APK_NAME }}
+          name: ${{ steps.name.outputs.apk_name }}
           path: dist/
           if-no-files-found: error
 
+  release:
+    needs: build
+    if: needs.build.outputs.is_release == 'true'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write  # create the tag and the release
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ needs.build.outputs.apk_name }}
+          path: dist
+
       - name: Publish GitHub Release
-        if: env.IS_RELEASE == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
+          APK_NAME: ${{ needs.build.outputs.apk_name }}
+          APP_VERSION: ${{ needs.build.outputs.app_version }}
         working-directory: dist
         run: |
-          md5=$(cut -d' ' -f1 "$APK_NAME.md5")
+          sha=$(cut -d' ' -f1 "$APK_NAME.sha256")
           cat > notes.md <<EOF
           MiniCPM-V 日本語版（非公式） v${APP_VERSION}
 
           - ダウンロード: 下の **${APK_NAME}** をタップしてください。
           - インストール手順と動作環境は [README](https://github.com/${GH_REPO}#readme) を見てください。
-          - MD5: \`${md5}\`
+          - SHA-256: \`${sha}\`
           EOF
           if [[ "$GITHUB_REF" == refs/tags/* ]]; then
             tag="$GITHUB_REF_NAME"
@@ -171,7 +202,7 @@ jobs:
             echo "::error::Release $tag already exists. Bump jaRevision in app/build.gradle.kts first."
             exit 1
           fi
-          gh release create "$tag" "$APK_NAME" "$APK_NAME.md5" \
+          gh release create "$tag" "$APK_NAME" "$APK_NAME.sha256" \
             --target "$GITHUB_SHA" \
             --title "MiniCPM-V 日本語版 v${APP_VERSION}" \
             --notes-file notes.md

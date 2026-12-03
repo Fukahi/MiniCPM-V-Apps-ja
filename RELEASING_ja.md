@@ -34,15 +34,19 @@ APK は GitHub Actions のワークフロー「Android APK (Japanese)」（`.git
 
 ```bash
 keytool -genkeypair -v -keystore minicpmv-ja.jks -alias minicpmv-ja \
-  -keyalg RSA -keysize 4096 -validity 10000
+  -keyalg RSA -keysize 4096 -validity 10000 -dname "CN=MiniCPM-V-ja"
 base64 -w0 minicpmv-ja.jks > minicpmv-ja.jks.base64   # macOS は base64 -i minicpmv-ja.jks
 ```
+
+> [!IMPORTANT]
+> 鍵の名前の欄（上の `-dname`）は、配布する APK に埋め込まれ、誰でも読めます。本名・住所・メールアドレスなどは入れないでください。
 
 > [!WARNING]
 > 鍵ファイルとパスワードは、リポジトリには絶対に入れず、別の安全な場所に控えを残してください。
 > 失くすと同じ署名で二度とアップデートを出せず、利用者全員がアンインストールして入れ直すことになります。
 
 登録しないままでもビルドはできますが、その場合は使い捨ての鍵で署名された「テスト用」の APK になり、リリースは失敗します。
+プルリクエストのビルドには、安全のため鍵は渡さず、いつもテスト用の鍵で署名します。
 
 ## リリースを出す
 
