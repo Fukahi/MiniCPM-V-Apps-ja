@@ -68,18 +68,22 @@ jobs:
       run:
         working-directory: MiniCPM-V-demo-Android
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           submodules: recursive
           fetch-depth: 1
           persist-credentials: false
 
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: '21'
 
-      - uses: gradle/actions/setup-gradle@v4
+      - uses: gradle/actions/setup-gradle@v6
+        with:
+          # The fully open-source (MIT) cache provider; the default "enhanced"
+          # one is a proprietary component.
+          cache-provider: basic
 
       # Versions must match app/build.gradle.kts (compileSdk, ndkVersion,
       # cmake version and the v86 helper task's hard-coded paths).
@@ -159,7 +163,7 @@ jobs:
           echo "apk_name=$name" >> "$GITHUB_OUTPUT"
           echo "app_version=$version" >> "$GITHUB_OUTPUT"
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: ${{ steps.name.outputs.apk_name }}
           path: dist/
@@ -172,7 +176,7 @@ jobs:
     permissions:
       contents: write  # create the tag and the release
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: ${{ needs.build.outputs.apk_name }}
           path: dist
