@@ -85,7 +85,7 @@ class OcrActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        createdWithLocale = LocaleManager.currentLanguage(this).tag
+        createdWithLocale = LocaleManager.localeKey(this)
         if (!LlamaEngine.getSelectedModel(applicationContext).isOcr) {
             startActivity(Intent(this, MainActivity::class.java))
             finish()
@@ -140,7 +140,7 @@ class OcrActivity : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
-        val currentTag = LocaleManager.currentLanguage(this).tag
+        val currentTag = LocaleManager.localeKey(this)
         if (createdWithLocale != null && createdWithLocale != currentTag) {
             LocaleManager.recreateSeamlessly(this)
             return

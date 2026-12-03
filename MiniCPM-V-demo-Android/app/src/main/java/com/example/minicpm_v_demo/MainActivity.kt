@@ -64,7 +64,7 @@ class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        createdWithLocale = LocaleManager.currentLanguage(this).tag
+        createdWithLocale = LocaleManager.localeKey(this)
 
         // If the selected model is a TTS model, redirect to TtsActivity immediately.
         // The chat interface is only meaningful for LLM/VLM models.
@@ -716,7 +716,7 @@ class MainActivity : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
-        val currentTag = LocaleManager.currentLanguage(this).tag
+        val currentTag = LocaleManager.localeKey(this)
         if (createdWithLocale != null && createdWithLocale != currentTag) {
             isLocaleRestart = true
             LocaleManager.recreateSeamlessly(this)

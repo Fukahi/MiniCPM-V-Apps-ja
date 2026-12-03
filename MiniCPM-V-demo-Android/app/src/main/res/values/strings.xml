@@ -1,7 +1,7 @@
 <resources>
     <string name="app_name">MiniCPM-V-demo</string>
-    <string name="app_title">MiniCPM-V</string>
-    <string name="app_title_text">MiniCPM</string>
+    <string name="app_title" translatable="false">MiniCPM-V</string>
+    <string name="app_title_text" translatable="false">MiniCPM</string>
     <string name="welcome_title">Welcome to MiniCPM-V</string>
     <string name="welcome_title_text">Welcome to MiniCPM</string>
     <string name="welcome_desc">让我协助你了解知识、获得灵感、提升效率，我可以进行多轮对话互动、根据图片给出信息并进一步解读。</string>
@@ -143,6 +143,7 @@
     <!-- Language picker -->
     <string name="settings_language">语言</string>
     <string name="language_picker_title">选择语言</string>
+    <string name="language_follow_system">跟随系统</string>
 
     <!-- TTS Activity -->
     <string name="tts_title">语音合成 (VoxCPM2)</string>
@@ -185,7 +186,7 @@
     <string name="tts_acoustic_missing">Acoustic GGUF 文件不存在，请下载模型</string>
 
     <string name="model_desc_ocr">文档 OCR，版面检测后逐块识别 (752M)</string>
-    <string name="ocr_title">MiniCPM-OCR 1.0</string>
+    <string name="ocr_title" translatable="false">MiniCPM-OCR 1.0</string>
     <string name="ocr_pick">选择文件</string>
     <string name="ocr_pick_pdf">选 PDF</string>
     <string name="ocr_pick_album">选相册</string>

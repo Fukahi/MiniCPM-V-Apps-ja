@@ -412,14 +412,15 @@ class ModelManagerActivity : AppCompatActivity() {
     }
 
     private fun updateLanguageDisplay() {
-        tvLanguageValue.text = LocaleManager.currentLanguage(this).displayName
+        tvLanguageValue.text = LocaleManager.currentLanguage(this).displayName(this)
     }
 
     private fun showLanguagePicker() {
         val current = LocaleManager.currentLanguage(this)
         val options = LocaleManager.AppLanguage.entries.toTypedArray()
         val items = options.map {
-            if (it == current) "${it.displayName}  \u2713" else it.displayName
+            val name = it.displayName(this)
+            if (it == current) "$name  \u2713" else name
         }.toTypedArray()
 
         AlertDialog.Builder(this)

@@ -1,0 +1,207 @@
+<resources>
+    <!-- Japanese translation. Keys not listed here fall back to
+         values/strings.xml (Chinese default). Brand names that are the same
+         in every language (app_name, app_title, app_title_text, ocr_title)
+         are omitted. -->
+
+    <string name="welcome_title">MiniCPM-V へようこそ</string>
+    <string name="welcome_title_text">MiniCPM へようこそ</string>
+    <string name="welcome_desc">調べもの、アイデア出し、作業の効率化をお手伝いします。会話を続けながらやり取りでき、画像の内容を読み取って詳しく解説することもできます。</string>
+    <string name="welcome_desc_text">調べもの、アイデア出し、作業の効率化をお手伝いします。会話を続けながら、さまざまな質問にお答えします。</string>
+    <string name="suggestion_1">この画像には何が写っていますか？</string>
+    <string name="suggestion_2">この写真にキャッチコピーをつけて</string>
+    <string name="suggestion_1_text">春をテーマに短い詩を書いて</string>
+    <string name="suggestion_2_text">AIについて簡単に説明して</string>
+    <string name="model_management">モデル管理</string>
+    <string name="status_uninitialized">未初期化 - モデルをダウンロードするか読み込んでください</string>
+    <string name="status_initializing">初期化中…</string>
+    <string name="status_initialized">初期化完了 - モデルを読み込んでください</string>
+    <string name="status_loading">モデルを読み込み中…</string>
+    <string name="status_ready">モデル準備完了</string>
+    <string name="status_generating">回答を生成中…</string>
+    <string name="status_downloading">モデルをダウンロード中…</string>
+    <string name="hint_server">サーバーアドレス（例: 192.168.1.100:8888）</string>
+    <string name="download">ダウンロード</string>
+    <string name="load_model">読み込み</string>
+    <string name="hint_input">メッセージを入力</string>
+    <string name="add_image">画像を追加</string>
+    <string name="think_toggle">思考</string>
+    <string name="send">送信</string>
+    <string name="stop_generating">生成を停止</string>
+    <string name="image_desc">画像</string>
+    <!-- Upstream asks that this notice is never removed; it is translated, not dropped. -->
+    <string name="disclaimer">AIによる生成内容であり、開発者の見解ではありません。</string>
+    <string name="clear_chat">会話をクリア</string>
+    <string name="clear_chat_confirm">会話をすべて消去しますか？</string>
+    <string name="clear_chat_toast">会話をクリアしました</string>
+
+    <!-- Image slicing settings (chat-page popup) -->
+    <string name="image_slice_settings">画像の分割数</string>
+    <string name="image_slice_dialog_title">画像の分割数</string>
+    <string name="image_slice_label_min">1\n高速</string>
+    <string name="image_slice_label_max">9\n高精細</string>
+    <string name="image_slice_hint">分割数を増やすほど、画像の細かい部分まで読み取れるようになります。その分、画像トークンが増えて回答に時間がかかります。\n• 1：全体のみ（最速・分割なし）\n• 9：MiniCPM-V の上限（既定・最も高精細）</string>
+    <string name="image_slice_apply_toast">画像の分割数を %1$d に変更しました</string>
+    <string name="image_slice_pending_toast">分割数 %1$d を保存しました。次にモデルを読み込んだときに反映されます</string>
+
+    <!-- Common buttons / labels -->
+    <string name="confirm">OK</string>
+    <string name="cancel">キャンセル</string>
+    <string name="delete">削除</string>
+    <string name="later">あとで</string>
+    <string name="go_download">ダウンロードへ</string>
+    <string name="reload_model">再読み込み</string>
+    <string name="no_model_file">モデルファイルなし</string>
+    <string name="select_model">モデルを選択</string>
+    <string name="delete_model_files">モデルファイルを削除</string>
+
+    <!-- MainActivity -->
+    <string name="toast_load_model_first">先にモデルを読み込んでください</string>
+    <string name="toast_wait_video">動画の処理が終わるまでお待ちください</string>
+    <string name="toast_empty_input">メッセージを入力してください</string>
+    <string name="toast_clear_chat_failed">会話のクリアに失敗しました: %1$s</string>
+    <string name="toast_model_load_failed">モデルの読み込みに失敗しました: %1$s</string>
+    <string name="toast_image_failed">画像の処理に失敗しました: %1$s</string>
+    <string name="toast_video_failed">動画の処理に失敗しました: %1$s</string>
+    <string name="toast_unsupported_file">対応していないファイル形式です: %1$s</string>
+    <string name="error_decode_image">画像をデコードできません</string>
+    <string name="error_read_image">画像を読み込めません</string>
+    <string name="video_only_v46">動画の理解は MiniCPM-V-4.6 でのみ使えます。「モデル管理」でモデルを切り替えてください</string>
+    <string name="video_processing_progress">%1$s · 処理中 %2$d/%3$d</string>
+    <string name="video_preprocessing_done">%1$s · 前処理 %2$.1f秒</string>
+
+    <!-- Download prompt dialog -->
+    <string name="download_prompt_title">モデルのダウンロードが必要です</string>
+    <string name="download_prompt_all_missing">モデルファイルが見つかりません。「モデル管理」からダウンロードしてください。</string>
+    <string name="download_prompt_mmproj_missing">今回のアップデートで画像モデル（mmproj）が更新されました。\n「モデル管理」から再ダウンロードしてください。再ダウンロードしないと画像認識が使えません。</string>
+    <string name="download_prompt_incomplete">モデルファイルが不完全です。「モデル管理」から再ダウンロードしてください。</string>
+    <string name="download_prompt_hint">右上の「モデル管理」ボタンからいつでもダウンロードできます</string>
+
+    <!-- ModelManagerActivity -->
+    <string name="status_prefilling_image">画像を処理中…</string>
+    <string name="status_unloading">モデルを解放中…</string>
+    <string name="status_error">エラー: %1$s</string>
+    <string name="switched_to_load">%1$s に切り替えました。モデルを読み込んでください</string>
+    <string name="switched_to_download">%1$s に切り替えました。先にモデルをダウンロードしてください</string>
+    <string name="switching_to">%1$s に切り替え中…</string>
+    <string name="toast_load_success">%1$s を読み込みました！</string>
+    <string name="toast_load_failed">読み込みに失敗しました: %1$s</string>
+    <string name="toast_downloading">ダウンロード中です…</string>
+    <string name="toast_already_downloaded">モデルファイルはダウンロード済みです</string>
+    <string name="toast_already_loading">モデルを読み込み中です…</string>
+    <string name="toast_model_not_found">モデルファイルがありません。先にダウンロードしてください</string>
+    <string name="toast_model_loaded">モデルを読み込みました！</string>
+    <string name="download_complete_status">ダウンロード完了！モデルを読み込んでください</string>
+    <string name="download_complete_toast">ダウンロード完了！</string>
+    <string name="download_cancelled">ダウンロードをキャンセルしました</string>
+    <string name="download_failed">ダウンロードに失敗しました: %1$s</string>
+    <string name="toast_notification_denied">通知が許可されていません。ダウンロードは続きますが、進み具合の通知は表示されません</string>
+    <string name="delete_dialog_title">モデルファイルを削除</string>
+    <string name="delete_dialog_message">%1$s のモデルファイルを削除しますか？\n\n削除されるファイル:\n%2$s\n\n削除後にもう一度使うには、再ダウンロードが必要です。</string>
+    <string name="model_files_deleted">モデルファイルを削除しました</string>
+    <string name="toast_no_files_to_delete">削除できるファイルがありません</string>
+    <string name="toast_delete_failed">削除に失敗しました: %1$s</string>
+
+    <!-- ChatAdapter -->
+    <string name="thinking_in_progress">考え中…</string>
+    <string name="thinking_process">思考プロセス</string>
+
+    <!-- ModelInfo descriptions -->
+    <string name="model_desc_v4">軽量なマルチモーダルモデル。画像と文章を理解できます（4.1B）</string>
+    <string name="model_desc_v46">次世代のマルチモーダルモデル。画像と文章を理解できます（1.2B）</string>
+    <string name="model_desc_minicpm5">軽量なテキスト専用モデル（1B）</string>
+    <string name="model_desc_minicpm5_2b">テキスト専用モデル（2B）</string>
+    <string name="model_desc_minicpm5_15b">Q3_K · アクティブ 2.5B</string>
+    <string name="model_desc_voxcpm2">多言語の音声合成モデル。声のデザインとボイスクローンに対応（2B）</string>
+
+    <!-- VideoFrameExtractor -->
+    <string name="video_label">動画</string>
+    <string name="video_frame_info">%1$s%2$s · %3$s · %4$d フレーム抽出</string>
+
+    <!-- ModelDownloadService / notification -->
+    <string name="download_preparing">ダウンロードを準備中…</string>
+    <string name="download_complete_short">ダウンロード完了</string>
+    <string name="notification_download_title">MiniCPM-V モデルのダウンロード</string>
+    <string name="notification_channel_name">モデルのダウンロード</string>
+    <string name="notification_channel_desc">MiniCPM-V のモデルをバックグラウンドでダウンロードするときに進み具合を表示します</string>
+
+    <!-- LlamaEngine download progress -->
+    <string name="source_direct">直接リンク</string>
+    <string name="download_race_start">%1$s に同時に接続し、速い方からダウンロードします…</string>
+    <string name="download_qnn_start">NPU 高速化パック %1$s をダウンロード中（約 868 MB・省略可）…</string>
+    <string name="download_all_complete">すべてのモデルファイルのダウンロードが完了しました！</string>
+    <string name="download_verifying_existing">既存の %1$s を検証中…</string>
+    <string name="download_verifying_existing_src">[%1$s] 既存の %2$s を検証中…</string>
+    <string name="download_file_ready">%1$s は準備完了（MD5 検証済み）</string>
+    <string name="download_resuming">%1$s のダウンロードを再開（%2$d MB 取得済み）…</string>
+    <string name="download_resuming_src">[%1$s] %2$s のダウンロードを再開（%3$d MB 取得済み）…</string>
+    <string name="download_race_fetching">%1$s から %2$s を取得中…</string>
+    <string name="download_fetching_file">[%1$s] %2$s をダウンロード中…</string>
+    <string name="download_race_winner">[%1$s] が最速でした。%2$s をダウンロード中…</string>
+    <string name="download_verifying_md5">[%1$s] %2$s の MD5 を検証中…</string>
+    <string name="download_md5_failed">%1$s の MD5 検証に失敗しました（期待値 %2$s、実際 %3$s）。ファイルを削除したので、もう一度お試しください</string>
+    <string name="download_file_complete">%1$s のダウンロード完了（%2$d MB）</string>
+    <string name="download_416_mismatch">%1$s が 416 を返しましたが、端末内のキャッシュのサイズが正しくありません。もう一度お試しください</string>
+
+    <!-- Language picker -->
+    <string name="settings_language">言語</string>
+    <string name="language_picker_title">言語を選択</string>
+    <string name="language_follow_system">端末の設定に従う</string>
+
+    <!-- TTS Activity -->
+    <string name="tts_title">音声合成（VoxCPM2）</string>
+    <string name="tts_header_subtitle">テキスト読み上げ · 声のデザインとクローン</string>
+    <string name="tts_header_guide">テキストを入力すると音声を合成します。30 言語と 9 種類の方言に対応しています。\nCFG は生成品質を調整します。推論ステップ数を増やすほど音質は上がりますが、時間がかかります。</string>
+    <string name="tts_text_label">合成するテキスト</string>
+    <string name="tts_text_hint">読み上げるテキストを入力</string>
+    <string name="tts_voice_design_hint">声のデザイン: 「(声の説明)テキスト」の形式で入力します。例: 「(young woman, gentle)こんにちは！」</string>
+    <string name="tts_ref_audio_label">参照音声（ボイスクローン）</string>
+    <string name="tts_preset_ref_label">プリセットの参照音声</string>
+    <string name="tts_preset_female">標準の女性の声</string>
+    <string name="tts_preset_male">標準の男性の声</string>
+    <string name="tts_record">録音</string>
+    <string name="tts_stop_record">録音を停止</string>
+    <string name="tts_play_ref">試聴</string>
+    <string name="tts_clear_ref">クリア</string>
+    <string name="tts_recording">録音中…</string>
+    <string name="tts_ref_recorded">%1$.1f 秒・%2$d KB を録音しました</string>
+    <string name="tts_params_label">推論パラメータ</string>
+    <string name="tts_cfg_label">CFG ガイダンスの強さ</string>
+    <string name="tts_timesteps_label">推論ステップ数</string>
+    <string name="tts_timesteps_hint">スマホでは 8 ステップ以下がおすすめです。多すぎるとかなり時間がかかります</string>
+    <string name="tts_generate">音声を生成</string>
+    <string name="tts_cancel">生成をキャンセル</string>
+    <string name="tts_generating">音声を生成中…</string>
+    <string name="tts_cancelled">生成をキャンセルしました</string>
+    <string name="tts_loading_model">モデルを読み込み中…</string>
+    <string name="tts_generate_done">音声の生成が完了しました！</string>
+    <string name="tts_generate_failed">音声の生成に失敗しました</string>
+    <string name="tts_error">エラー: %1$s</string>
+    <string name="tts_playback_label">再生</string>
+    <string name="tts_text_empty">合成するテキストを入力してください</string>
+    <string name="tts_play_failed">再生に失敗しました: %1$s</string>
+    <string name="tts_record_permission_denied">参照音声を録音するにはマイクの許可が必要です</string>
+    <string name="tts_download_prompt_title">モデルファイルがありません</string>
+    <string name="tts_download_prompt_message">先に VoxCPM2 モデルをダウンロードしてください</string>
+    <string name="tts_model_load_failed">モデルの読み込みに失敗しました</string>
+    <string name="tts_preset_load_failed">プリセットの読み込みに失敗しました: %1$s</string>
+    <string name="tts_baselm_missing">BaseLM の GGUF ファイルがありません。モデルをダウンロードしてください</string>
+    <string name="tts_acoustic_missing">Acoustic の GGUF ファイルがありません。モデルをダウンロードしてください</string>
+
+    <string name="model_desc_ocr">文書 OCR。レイアウトを検出してから、ブロックごとに文字を認識します（752M）</string>
+    <string name="ocr_pick">ファイルを選択</string>
+    <string name="ocr_pick_pdf">PDF</string>
+    <string name="ocr_pick_album">写真</string>
+    <string name="ocr_camera">撮影</string>
+    <string name="ocr_preview">現在の認識範囲</string>
+    <string name="ocr_camera_denied">撮影するにはカメラの許可が必要です</string>
+    <string name="ocr_decode_failed">このファイルを読み込めません</string>
+    <string name="ocr_failed">認識に失敗しました: %1$s</string>
+    <string name="ocr_status_idle">画像または PDF を選択</string>
+    <string name="ocr_status_loading">OCR モデルを読み込み中…</string>
+    <string name="ocr_status_ready">モデル準備完了</string>
+    <string name="ocr_status_page">%1$d / %2$d ページ</string>
+    <string name="ocr_status_block">%1$d / %2$d ページ · %3$s</string>
+    <string name="ocr_status_done">認識完了</string>
+    <string name="ocr_status_cancel">キャンセルしました</string>
+</resources>

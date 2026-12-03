@@ -75,7 +75,7 @@ class TtsActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        createdWithLocale = LocaleManager.currentLanguage(this).tag
+        createdWithLocale = LocaleManager.localeKey(this)
         setContentView(R.layout.activity_tts)
 
         WindowCompat.setDecorFitsSystemWindows(window, true)
@@ -673,7 +673,7 @@ class TtsActivity : AppCompatActivity() {
     override fun onResume() {
         super.onResume()
         // If user switched language in ModelManagerActivity, restart seamlessly.
-        val currentTag = LocaleManager.currentLanguage(this).tag
+        val currentTag = LocaleManager.localeKey(this)
         if (createdWithLocale != null && createdWithLocale != currentTag) {
             LocaleManager.recreateSeamlessly(this)
             return
