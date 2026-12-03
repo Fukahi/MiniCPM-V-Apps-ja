@@ -1,9 +1,9 @@
 <resources>
     <!-- Japanese translation. Keys not listed here fall back to
          values/strings.xml (Chinese default). Brand names that are the same
-         in every language (app_name, app_title, app_title_text, ocr_title)
-         are omitted. -->
+         in every language (app_title, app_title_text, ocr_title) are omitted. -->
 
+    <string name="app_name">MiniCPM-V 日本語版</string>
     <string name="welcome_title">MiniCPM-V へようこそ</string>
     <string name="welcome_title_text">MiniCPM へようこそ</string>
     <string name="welcome_desc">調べもの、アイデア出し、作業の効率化をお手伝いします。会話を続けながらやり取りでき、画像の内容を読み取って詳しく解説することもできます。</string>

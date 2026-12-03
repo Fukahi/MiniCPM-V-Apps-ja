@@ -109,6 +109,25 @@ android {
     }
 }
 
+// ---------------------------------------------------------------------------
+// Japanese fork (Fukahi/MiniCPM-V-Apps-ja) overrides.
+// Kept out of the upstream defaultConfig above so that merging upstream
+// version bumps does not conflict with these lines.
+//  - A separate applicationId lets this build sit next to the official app
+//    instead of failing to install over it (different signing key).
+//  - versionCode = upstream * 100 + jaRevision, so a fork-only fix can still
+//    ship as an update. Bump jaRevision for those; reset it to 1 after
+//    merging an upstream version bump.
+// ---------------------------------------------------------------------------
+val jaRevision = 1
+android {
+    defaultConfig {
+        applicationId = "io.github.fukahi.minicpmv_ja"
+        versionCode = (versionCode ?: 0) * 100 + jaRevision
+        versionNameSuffix = "-ja.$jaRevision"
+    }
+}
+
 dependencies {
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.appcompat)
