@@ -1,4 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <network-security-config>
-    <base-config cleartextTrafficPermitted="true" />
+    <!-- Every download source (HuggingFace, ModelScope) is HTTPS and
+         HttpURLConnection never follows an https -> http redirect, so plain
+         HTTP is never needed. Android 9+ already blocks it by default; this
+         also blocks it on Android 7-8. -->
+    <base-config cleartextTrafficPermitted="false" />
 </network-security-config>
